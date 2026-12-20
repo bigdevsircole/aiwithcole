@@ -96,7 +96,7 @@ function TelegramAccessButton({ access, label }: { access: Access; label: string
   const messages: Record<Exclude<Access["state"], "granted">, string> = {
     checking: "Confirming your payment with Paystack…",
     "no-reference":
-      "Bought on Selar? Check your purchase email. If there is no invite, send Cole your Selar receipt on WhatsApp below for verification. Paid on Paystack but landed here without your link? Message Cole on WhatsApp below.",
+      "Paid with Selar? Open your receipt and select Join Telegram Group, then Get Telegram Link. Your link expires after one hour or as soon as you join. If you need help, message Cole on WhatsApp below. Paid on Paystack but landed here without your link? Message Cole on WhatsApp below.",
     "not-paid":
       "We couldn't confirm this payment yet. If you were charged, message Cole on WhatsApp below with your payment receipt.",
     error:
@@ -184,7 +184,7 @@ export default function SuccessClient() {
             </h1>
 
             <p className="mt-3 max-w-xl text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-              {access.state === "granted" ? "Your payment has been received successfully. You are now officially registered for the AI Filmmaking Masterclass with lifetime access to all course modules and future updates." : "Check your payment status below. If you paid through Selar, follow your Selar receipt instructions."}
+              {access.state === "granted" ? "Your payment has been received successfully. You are now officially registered for the AI Filmmaking Masterclass with lifetime access to all course modules and future updates." : "Check your payment status below. For Selar purchases, select Join Telegram Group on your receipt."}
             </p>
           </div>
 

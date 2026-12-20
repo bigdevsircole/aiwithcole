@@ -28,7 +28,7 @@ const FAQS: FAQItem[] = [
   {
     question: "How do I get access after I pay?",
     answer:
-      "Payment is processed securely via Paystack or Selar. After making payment for this course, you will be redirected directly to the Telegram group where all video tutorials and resources are uploaded.",
+      "After paying with Paystack, use the Telegram invitation on your course access page. If you paid with Selar, open your receipt, select Join Telegram Group, then select Get Telegram Link. Use the link within one hour. It expires after you join.",
   },
   {
     question: "Is there support if I get stuck?",
