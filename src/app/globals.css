@@ -5,19 +5,79 @@
   --font-mono: var(--font-mono), 'IBM Plex Mono', monospace;
   --font-sans: var(--font-inter), 'Inter', sans-serif;
 
-  --color-cinema-bg: #0B0B0D;
-  --color-cinema-panel: #151517;
-  --color-cinema-border: #26262A;
-  --color-cinema-red: #FF3B30;
-  --color-cinema-muted: #8E8E96;
-  --color-cinema-light: #EDEDEC;
+  /* The 3 Core Swatches */
+  --color-linen: #F5EFE4;
+  --color-linen-muted: #EFE7DA;
+  --color-linen-card: #FFFFFF;
+  --color-linen-border: #DFD3BF;
+  --color-linen-subtle: #E8DECE;
+
+  --color-espresso: #3A2419;
+  --color-espresso-deep: #22140D;
+  --color-espresso-panel: #2C1A11;
+  --color-espresso-card: #321E14;
+  --color-espresso-border: #4D3323;
+  --color-espresso-muted: #735C4E;
+  --color-espresso-light: #C4B5A5;
+
+  --color-poppy: #E3342A;
+  --color-poppy-hover: #CB2C22;
+  --color-poppy-dark: #B3241C;
+}
+
+:root {
+  /* Default: Linen White Editorial Mode */
+  --bg-page: #F5EFE4;
+  --bg-page-secondary: #ECE3D2;
+  --bg-panel: #FAF7F2;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FAF7F2;
+  --border-main: #DFD3BF;
+  --border-subtle: #EAE0D1;
+  --text-main: #3A2419;
+  --text-muted: #6E574A;
+  --text-subtle: #968072;
+  
+  --color-brand-poppy: #E3342A;
+  --color-brand-poppy-hover: #CB2C22;
+  --color-brand-espresso: #3A2419;
+  --color-brand-linen: #F5EFE4;
+
+  --film-grain-dot: rgba(58, 36, 25, 0.05);
+}
+
+[data-theme="espresso"] {
+  /* Cinematic Espresso Dark Mode */
+  --bg-page: #22140D;
+  --bg-page-secondary: #2B1A12;
+  --bg-panel: #2F1D14;
+  --bg-card: #3A2419;
+  --bg-card-hover: #462C1E;
+  --border-main: #4D3323;
+  --border-subtle: #3E281B;
+  --text-main: #F5EFE4;
+  --text-muted: #C4B5A5;
+  --text-subtle: #968374;
+  
+  --color-brand-poppy: #E3342A;
+  --color-brand-poppy-hover: #ED4338;
+  --color-brand-espresso: #3A2419;
+  --color-brand-linen: #F5EFE4;
+
+  --film-grain-dot: rgba(245, 239, 228, 0.04);
 }
 
 @layer base {
   html {
     scroll-behavior: auto;
-    background-color: #0B0B0D;
-    color: #EDEDEC;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    background-color: #E3342A;
+    color: #FFFFFF;
   }
 }
 
@@ -45,7 +105,7 @@ html.lenis body {
 
 /* Chrome Shimmer Gradient */
 .chrome-text {
-  background: linear-gradient(180deg, #FFFFFF 0%, #C4C4C8 50%, #8E8E96 100%);
+  background: linear-gradient(180deg, #F5EFE4 0%, #D4C5B0 50%, #7E6556 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -53,7 +113,7 @@ html.lenis body {
 
 /* Film grain effect */
 .film-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+  background-image: radial-gradient(var(--film-grain-dot, rgba(58, 36, 25, 0.05)) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
@@ -92,6 +152,23 @@ html.lenis body {
 .uc-btn:hover .uc-roll-inner,
 .uc-roll:hover .uc-roll-inner {
   transform: translateY(-100%);
+}
+
+/* Diagonal Arrow Roll Hover */
+.uc-arrow-top {
+  transform: translate(0, 0);
+}
+
+.uc-arrow-bot {
+  transform: translate(-120%, 120%);
+}
+
+.group:hover .uc-arrow-top {
+  transform: translate(120%, -120%);
+}
+
+.group:hover .uc-arrow-bot {
+  transform: translate(0, 0);
 }
 
 /* United Carriers Signature Hover Underline Sweep */
@@ -150,28 +227,28 @@ html.lenis body {
   opacity: 1;
 }
 
-/* Viewfinder corner brackets with reactive micro-animations */
+/* Viewfinder corner brackets with Poppy Red micro-animations */
 .bracket-tl {
-  border-top: 2px solid #FF3B30;
-  border-left: 2px solid #FF3B30;
+  border-top: 2px solid #E3342A;
+  border-left: 2px solid #E3342A;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
 }
 
 .bracket-tr {
-  border-top: 2px solid #FF3B30;
-  border-right: 2px solid #FF3B30;
+  border-top: 2px solid #E3342A;
+  border-right: 2px solid #E3342A;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
 }
 
 .bracket-bl {
-  border-bottom: 2px solid #FF3B30;
-  border-left: 2px solid #FF3B30;
+  border-bottom: 2px solid #E3342A;
+  border-left: 2px solid #E3342A;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
 }
 
 .bracket-br {
-  border-bottom: 2px solid #FF3B30;
-  border-right: 2px solid #FF3B30;
+  border-bottom: 2px solid #E3342A;
+  border-right: 2px solid #E3342A;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
 }
 

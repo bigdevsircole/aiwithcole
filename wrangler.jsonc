@@ -1,0 +1,14 @@
+{
+  "name":"aiwithcole",
+  "main":"backend/worker.mjs",
+  "compatibility_date":"2026-06-01",
+  "workers_dev":true,
+  "preview_urls":false,
+  "assets":{"directory":"./out","run_worker_first":["/api/*"]},
+  "d1_databases":[{"binding":"DB","database_name":"cole-orders","database_id":"489d8b40-c708-4a07-9f6b-ff9177741645"}],
+  "vars":{"ORIGIN":"https://aiwithcole.caleb-yinusa.workers.dev","MODE":"live"},
+  "triggers":{"crons":["0 3 * * *"]},
+  "observability":{"enabled":true,"logs":{"enabled":true,"invocation_logs":false}}
+}
+
+

@@ -50,27 +50,27 @@ export function FAQ() {
         {/* Header */}
         <div className="mb-10">
           <ScrollReveal variant="fade-up" delay={50}>
-            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-[#FF3B30] mb-3">
-              <span className="h-px w-5 bg-[#FF3B30]" />
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.18em] text-[#E3342A] mb-3">
+              <span className="h-px w-5 bg-[#E3342A]" />
               <span>COMMON QUESTIONS</span>
             </div>
           </ScrollReveal>
 
           <ScrollReveal variant="mask-up" delay={120}>
-            <h2 className="font-bebas text-4xl sm:text-5xl md:text-6xl tracking-wide text-white">
+            <h2 className="font-bebas text-4xl sm:text-5xl md:text-6xl tracking-wide text-[var(--text-main)]">
               BEFORE YOU ROLL.
             </h2>
           </ScrollReveal>
 
           <ScrollReveal variant="fade-up" delay={200}>
-            <p className="mt-2 text-sm sm:text-base text-[#8E8E96]">
+            <p className="mt-2 text-sm sm:text-base text-[var(--text-muted)]">
               Clear answers to help you decide before jumping into the masterclass.
             </p>
           </ScrollReveal>
         </div>
 
         {/* FAQ Accordion */}
-        <div className="border-t border-[#26262A] divide-y divide-[#26262A]">
+        <div className="border-t border-[var(--border-main)] divide-y divide-[var(--border-main)]">
           {FAQS.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
@@ -81,16 +81,16 @@ export function FAQ() {
                     className="flex w-full items-center justify-between gap-4 py-5 sm:py-6 text-left cursor-pointer group"
                     data-cursor-text={isOpen ? "CLOSE" : "OPEN"}
                   >
-                    <span className="font-sans text-base sm:text-lg font-semibold text-[#EDEDEC] group-hover:text-white transition-colors">
+                    <span className="font-sans text-base sm:text-lg font-semibold text-[var(--text-main)] group-hover:text-[#E3342A] transition-colors">
                       {faq.question}
                     </span>
-                    <div className="flex h-7 w-7 items-center justify-center border border-[#26262A] bg-[#151517] text-[#FF3B30] shrink-0 transition-transform duration-300 group-hover:scale-110">
+                    <div className="flex h-7 w-7 items-center justify-center border border-[var(--border-main)] bg-[var(--bg-panel)] text-[#E3342A] shrink-0 transition-transform duration-300 group-hover:scale-110">
                       {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                     </div>
                   </button>
 
                   {isOpen && (
-                    <div className="pb-6 pr-8 text-sm sm:text-base text-[#8E8E96] leading-relaxed transition-opacity duration-300">
+                    <div className="pb-6 pr-8 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed transition-opacity duration-300">
                       {faq.answer}
                     </div>
                   )}

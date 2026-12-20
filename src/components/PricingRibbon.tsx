@@ -19,18 +19,18 @@ export function PricingRibbon() {
 
   return (
     <div
-      className="w-full overflow-hidden border-y border-[#26262A] bg-[#0B0B0D]/80 py-2.5 backdrop-blur-sm select-none"
+      className="w-full overflow-hidden border-y border-[var(--border-main)] bg-[var(--bg-panel)]/90 py-2.5 backdrop-blur-sm select-none transition-colors duration-300"
       data-cursor-text="RATES"
     >
       <div className="animate-ticker flex items-center gap-8 text-[11px] font-mono tracking-wider">
         {items.map((item, idx) => (
           <div
             key={idx}
-            className="flex items-center gap-2 whitespace-nowrap px-2 text-[#8E8E96] transition-colors hover:text-white"
+            className="flex items-center gap-2 whitespace-nowrap px-2 text-[var(--text-muted)] transition-colors hover:text-[var(--text-main)]"
           >
-            <span className="font-semibold text-[#8E8E96]">{item.code}</span>
-            <span className="font-bold text-[#EDEDEC]">{item.price}</span>
-            <span className="text-[#26262A] ml-4">•</span>
+            <span className="font-semibold text-[var(--text-muted)]">{item.code}</span>
+            <span className="font-bold text-[var(--text-main)]">{item.price}</span>
+            <span className="text-[#E3342A]/40 ml-4">•</span>
           </div>
         ))}
       </div>

@@ -12,7 +12,7 @@ import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#0B0B0D] text-[#EDEDEC] relative selection:bg-[#FF3B30] selection:text-white">
+    <main className="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] relative selection:bg-[#E3342A] selection:text-white transition-colors duration-300">
       {/* Subtle film grain background layer */}
       <div className="fixed inset-0 pointer-events-none z-0 opacity-40 film-grain" />
 

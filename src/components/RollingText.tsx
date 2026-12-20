@@ -51,13 +51,13 @@ export function RollingButton({
 }: RollingButtonProps) {
   const variantStyles = {
     primary:
-      "bg-[#FF3B30] text-white hover:bg-[#e03126] shadow-[0_0_20px_rgba(255,59,48,0.3)] hover:shadow-[0_0_30px_rgba(255,59,48,0.55)] border border-transparent",
+      "bg-[#E3342A] text-white hover:bg-[#CB2C22] shadow-[0_0_20px_rgba(227,52,42,0.3)] hover:shadow-[0_0_30px_rgba(227,52,42,0.55)] border border-transparent",
     secondary:
-      "bg-[#151517] text-[#EDEDEC] hover:bg-[#1E1E22] border border-[#26262A] hover:border-[#FF3B30]/40",
+      "bg-[#3A2419] text-[#F5EFE4] hover:bg-[#4E3224] border border-[#3A2419] hover:border-[#E3342A]/40 shadow-[0_4px_15px_rgba(58,36,25,0.15)]",
     emerald:
-      "bg-emerald-950/40 text-emerald-200 border border-emerald-500/50 hover:bg-emerald-900/60 hover:border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.15)]",
+      "bg-[#3A2419] text-[#F5EFE4] border border-[#4D3324] hover:bg-[#4E3224] hover:border-[#E3342A]/50 shadow-[0_4px_15px_rgba(58,36,25,0.15)]",
     outline:
-      "bg-transparent text-white border border-[#26262A] hover:border-[#FF3B30] hover:text-[#FF3B30]",
+      "bg-transparent text-[var(--text-main)] border border-[var(--border-main)] hover:border-[#E3342A] hover:text-[#E3342A]",
   };
 
   return (

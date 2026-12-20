@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/functions/node_modules
 /.pnp
 .pnp.*
 .yarn/*
@@ -47,3 +48,8 @@ next-env.d.ts
 .vscode/
 
 
+
+.wrangler/
+.dev.vars*
+!.env.example
+*.sql.gz

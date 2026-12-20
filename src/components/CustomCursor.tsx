@@ -41,9 +41,9 @@ export function CustomCursor() {
           if (customText) {
             ring.style.width = "4rem";
             ring.style.height = "4rem";
-            ring.style.backgroundColor = "rgba(255, 59, 48, 0.9)";
+            ring.style.backgroundColor = "rgba(227, 52, 42, 0.9)";
             ring.style.borderColor = "transparent";
-            ring.style.boxShadow = "0 0 25px rgba(255, 59, 48, 0.6)";
+            ring.style.boxShadow = "0 0 25px rgba(227, 52, 42, 0.6)";
             if (textEl) {
               textEl.innerText = customText;
               textEl.style.opacity = "1";
@@ -51,8 +51,8 @@ export function CustomCursor() {
           } else {
             ring.style.width = "3rem";
             ring.style.height = "3rem";
-            ring.style.backgroundColor = "rgba(255, 59, 48, 0.1)";
-            ring.style.borderColor = "#FF3B30";
+            ring.style.backgroundColor = "rgba(227, 52, 42, 0.12)";
+            ring.style.borderColor = "#E3342A";
             ring.style.boxShadow = "none";
             if (textEl) {
               textEl.innerText = "";
@@ -63,7 +63,7 @@ export function CustomCursor() {
           ring.style.width = "2.25rem";
           ring.style.height = "2.25rem";
           ring.style.backgroundColor = "transparent";
-          ring.style.borderColor = "rgba(255, 255, 255, 0.3)";
+          ring.style.borderColor = "rgba(227, 52, 42, 0.35)";
           ring.style.boxShadow = "none";
           if (textEl) {
             textEl.innerText = "";
@@ -135,22 +135,22 @@ export function CustomCursor() {
 
   return (
     <>
-      {/* Precision Core Dot */}
+      {/* Precision center dot */}
       <div
         ref={dotRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9999] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF3B30] opacity-0 transition-opacity duration-300"
+        className="pointer-events-none fixed top-0 left-0 z-[9999] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E3342A] opacity-0 transition-opacity duration-200"
+        style={{ willChange: "transform" }}
       />
 
-      {/* Smooth Inertia Ring */}
+      {/* Trailing follower ring with centered context badge text */}
       <div
         ref={ringRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9998] flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-transparent opacity-0 backdrop-blur-[1px] transition-[width,height,background-color,border-color,box-shadow,opacity] duration-200 ease-out"
+        className="pointer-events-none fixed top-0 left-0 z-[9998] flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#E3342A]/40 opacity-0 transition-[width,height,background-color,border-color,box-shadow,opacity] duration-200 ease-out"
+        style={{ willChange: "transform" }}
       >
         <span
           ref={textRef}
-          className="font-mono text-[10px] font-bold tracking-widest text-white uppercase opacity-0 transition-opacity duration-150"
+          className="font-mono text-[9px] font-bold tracking-widest text-white uppercase opacity-0 transition-opacity duration-150 select-none"
         />
       </div>
     </>

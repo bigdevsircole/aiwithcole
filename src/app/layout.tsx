@@ -25,11 +25,11 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B0B0D",
+  themeColor: "#F5EFE4",
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aiwithcole.web.app"),
+  metadataBase: new URL((process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000")),
   title: "AI WITH COLE | Master AI with sir cole",
   description:
     "Master AI with sir cole from idea to final cinematic film. Learn prompting, character consistency, storytelling, image generation, animation, voiceovers, sound design, editing, and distribution using Cole's viral AI workflow.",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     title: "AI WITH COLE | Master AI with sir cole",
     description:
       "Learn how to use AI for scripting, storyboards, images, videos, posters, video call, youtube automation with prompts and best tools.",
-    url: "https://aiwithcole.web.app",
+    url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
     type: "website",
     locale: "en_US",
     siteName: "AI WITH COLE",
@@ -90,9 +90,27 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${bebasNeue.variable} ${ibmPlexMono.variable} dark`}
+      suppressHydrationWarning
+      data-theme="linen"
+      className={`${inter.variable} ${bebasNeue.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="min-h-screen bg-[#0B0B0D] text-[#EDEDEC] font-sans antialiased selection:bg-[#FF3B30] selection:text-white">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                const saved = localStorage.getItem("aiwithcole-theme");
+                if (saved === "espresso") {
+                  document.documentElement.setAttribute("data-theme", "espresso");
+                } else {
+                  document.documentElement.setAttribute("data-theme", "linen");
+                }
+              } catch (e) {}
+            `,
+          }}
+        />
+      </head>
+      <body className="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] font-sans antialiased selection:bg-[#E3342A] selection:text-white transition-colors duration-300">
         <SmoothScroll />
         <CustomCursor />
         {children}
